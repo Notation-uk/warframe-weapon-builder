@@ -1,0 +1,195 @@
+[
+  {
+    "name": "Lancer",
+    "faction": "Grineer",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Ferrite Armour", "base_value": 100},
+      {"health_type": "Cloned Flesh", "base_value": 100}
+    ]
+  },
+  {
+    "name": "Elite Lancer",
+    "faction": "Grineer",
+    "base_level": 15,
+    "health_layers": [
+      {"health_type": "Alloy Armour", "base_value": 200},
+      {"health_type": "Cloned Flesh", "base_value": 150}
+    ]
+  },
+  {
+    "name": "Heavy Gunner",
+    "faction": "Grineer",
+    "base_level": 8,
+    "health_layers": [
+      {"health_type": "Ferrite Armour", "base_value": 500},
+      {"health_type": "Cloned Flesh", "base_value": 300}
+    ]
+  },
+  {
+    "name": "Bombard",
+    "faction": "Grineer",
+    "base_level": 4,
+    "health_layers": [
+      {"health_type": "Alloy Armour", "base_value": 500},
+      {"health_type": "Cloned Flesh", "base_value": 300}
+    ]
+  },
+  {
+    "name": "Napalm",
+    "faction": "Grineer",
+    "base_level": 6,
+    "health_layers": [
+      {"health_type": "Alloy Armour", "base_value": 200},
+      {"health_type": "Cloned Flesh", "base_value": 600}
+    ]
+  },
+  {
+    "name": "Crewman",
+    "faction": "Corpus",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Shield", "base_value": 150},
+      {"health_type": "Flesh", "base_value": 100}
+    ]
+  },
+  {
+    "name": "Tech",
+    "faction": "Corpus",
+    "base_level": 15,
+    "health_layers": [
+      {"health_type": "Shield", "base_value": 250},
+      {"health_type": "Flesh", "base_value": 700}
+    ]
+  },
+  {
+    "name": "Nullifier Crewman",
+    "faction": "Corpus",
+    "base_level": 15,
+    "health_layers": [
+      {"health_type": "Shield", "base_value": 150},
+      {"health_type": "Flesh", "base_value": 100}
+    ]
+  },
+  {
+    "name": "MOA",
+    "faction": "Corpus",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Shield", "base_value": 150},
+      {"health_type": "Robotic", "base_value": 60}
+    ]
+  },
+  {
+    "name": "Shockwave MOA",
+    "faction": "Corpus",
+    "base_level": 15,
+    "health_layers": [
+      {"health_type": "Shield", "base_value": 350},
+      {"health_type": "Robotic", "base_value": 250}
+    ]
+  },
+  {
+    "name": "Charger",
+    "faction": "Infested",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Infested Flesh", "base_value": 80}
+    ]
+  },
+  {
+    "name": "Ancient Healer",
+    "faction": "Infested",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Fossilized", "base_value": 400}
+    ]
+  },
+  {
+    "name": "Toxic Ancient",
+    "faction": "Infested",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Fossilized", "base_value": 400}
+    ]
+  },
+  {
+    "name": "Mutalist MOA",
+    "faction": "Infested",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Infested", "base_value": 350}
+    ]
+  },
+  {
+    "name": "Corrupted Lancer",
+    "faction": "Corrupted",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Ferrite Armour", "base_value": 200},
+      {"health_type": "Cloned Flesh", "base_value": 100}
+    ]
+  },
+  {
+    "name": "Corrupted Heavy Gunner",
+    "faction": "Corrupted",
+    "base_level": 8,
+    "health_layers": [
+      {"health_type": "Ferrite Armour", "base_value": 500},
+      {"health_type": "Cloned Flesh", "base_value": 300}
+    ]
+  },
+  {
+    "name": "Corrupted Bombard",
+    "faction": "Corrupted",
+    "base_level": 4,
+    "health_layers": [
+      {"health_type": "Alloy Armour", "base_value": 500},
+      {"health_type": "Cloned Flesh", "base_value": 300}
+    ]
+  },
+  {
+    "name": "Corrupted Crewman",
+    "faction": "Corrupted",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Shield", "base_value": 150},
+      {"health_type": "Flesh", "base_value": 100}
+    ]
+  },
+  {
+    "name": "Corrupted Ancient",
+    "faction": "Corrupted",
+    "base_level": 1,
+    "health_layers": [
+      {"health_type": "Fossilized", "base_value": 400}
+    ]
+  },
+  {
+    "name": "Exo Gokstad Officer",
+    "faction": "Grineer",
+    "base_level": 30,
+    "health_layers": [
+      {"health_type": "Alloy Armour", "base_value": 225},
+      {"health_type": "Cloned Flesh", "base_value": 4000}
+    ]
+  },
+  {
+    "name": "Thrax Centurion",
+    "faction": "Narmer",
+    "base_level": 50,
+    "health_layers": [
+      {"health_type": "Alloy Armour", "base_value": 400},
+      {"health_type": "Cloned Flesh", "base_value": 5000}
+    ]
+  },
+  {
+    "name": "Acolyte",
+    "faction": "Grineer",
+    "base_level": 50,
+    "health_layers": [
+      {"health_type": "Alloy Armour", "base_value": 400},
+      {"health_type": "Cloned Flesh", "base_value": 15000}
+    ]
+  }
+]

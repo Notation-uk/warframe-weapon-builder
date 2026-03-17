@@ -1,0 +1,355 @@
+[
+  {
+    "name": "Serration",
+    "max_rank": 10,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "additive_damage", "value": 1.65, "damage_type": null}]
+  },
+  {
+    "name": "Heavy Caliber",
+    "max_rank": 10,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "additive_damage", "value": 1.65, "damage_type": null}]
+  },
+  {
+    "name": "Hornet Strike",
+    "max_rank": 10,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "additive_damage", "value": 2.20, "damage_type": null}]
+  },
+  {
+    "name": "Pressure Point",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Melee"],
+    "effects": [{"effect_type": "additive_damage", "value": 1.20, "damage_type": null}]
+  },
+  {
+    "name": "Primed Pressure Point",
+    "max_rank": 10,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Melee"],
+    "effects": [{"effect_type": "additive_damage", "value": 1.65, "damage_type": null}]
+  },
+  {
+    "name": "Split Chamber",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "multishot", "value": 0.90, "damage_type": null}]
+  },
+  {
+    "name": "Barrel Diffusion",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "multishot", "value": 1.20, "damage_type": null}]
+  },
+  {
+    "name": "Lethal Torrent",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [
+      {"effect_type": "multishot", "value": 0.60, "damage_type": null},
+      {"effect_type": "fire_rate", "value": 0.60, "damage_type": null}
+    ]
+  },
+  {
+    "name": "Vigilante Armaments",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "multishot", "value": 0.60, "damage_type": null}]
+  },
+  {
+    "name": "Point Strike",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "crit_chance", "value": 1.50, "damage_type": null}]
+  },
+  {
+    "name": "Vital Sense",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "crit_multiplier", "value": 1.20, "damage_type": null}]
+  },
+  {
+    "name": "Pistol Gambit",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "crit_chance", "value": 1.20, "damage_type": null}]
+  },
+  {
+    "name": "Target Cracker",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "crit_multiplier", "value": 0.60, "damage_type": null}]
+  },
+  {
+    "name": "Primed Target Cracker",
+    "max_rank": 10,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "crit_multiplier", "value": 1.10, "damage_type": null}]
+  },
+  {
+    "name": "Blood Rush",
+    "max_rank": 10,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Melee"],
+    "effects": [{"effect_type": "crit_chance", "value": 4.40, "damage_type": null}]
+  },
+  {
+    "name": "Organ Shatter",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Melee"],
+    "effects": [{"effect_type": "crit_multiplier", "value": 0.90, "damage_type": null}]
+  },
+  {
+    "name": "Stormbringer",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Electricity"}]
+  },
+  {
+    "name": "Infected Clip",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Toxin"}]
+  },
+  {
+    "name": "Hellfire",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Heat"}]
+  },
+  {
+    "name": "Cryo Rounds",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Cold"}]
+  },
+  {
+    "name": "Convulsion",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Electricity"}]
+  },
+  {
+    "name": "Pathogen Rounds",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Toxin"}]
+  },
+  {
+    "name": "Heated Charge",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Heat"}]
+  },
+  {
+    "name": "Deep Freeze",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Cold"}]
+  },
+  {
+    "name": "Molten Impact",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Melee"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Heat"}]
+  },
+  {
+    "name": "North Wind",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Melee"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Cold"}]
+  },
+  {
+    "name": "Shocking Touch",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Melee"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Electricity"}]
+  },
+  {
+    "name": "Fever Strike",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Melee"],
+    "effects": [{"effect_type": "elemental", "value": 0.90, "damage_type": "Toxin"}]
+  },
+  {
+    "name": "Primed Cryo Rounds",
+    "max_rank": 10,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "elemental", "value": 1.65, "damage_type": "Cold"}]
+  },
+  {
+    "name": "Bane of Grineer",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "faction", "value": 0.30, "damage_type": null}]
+  },
+  {
+    "name": "Bane of Corpus",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "faction", "value": 0.30, "damage_type": null}]
+  },
+  {
+    "name": "Bane of Infested",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "faction", "value": 0.30, "damage_type": null}]
+  },
+  {
+    "name": "Bane of Corrupted",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "faction", "value": 0.30, "damage_type": null}]
+  },
+  {
+    "name": "Primed Bane of Grineer",
+    "max_rank": 10,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "faction", "value": 0.55, "damage_type": null}]
+  },
+  {
+    "name": "Primed Bane of Corpus",
+    "max_rank": 10,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "faction", "value": 0.55, "damage_type": null}]
+  },
+  {
+    "name": "Primed Bane of Infested",
+    "max_rank": 10,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "faction", "value": 0.55, "damage_type": null}]
+  },
+  {
+    "name": "Primed Bane of Corrupted",
+    "max_rank": 10,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "faction", "value": 0.55, "damage_type": null}]
+  },
+  {
+    "name": "Speed Trigger",
+    "max_rank": 5,
+    "polarity": "V",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "fire_rate", "value": 0.60, "damage_type": null}]
+  },
+  {
+    "name": "Shred",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "fire_rate", "value": 0.30, "damage_type": null}]
+  },
+  {
+    "name": "Vile Acceleration",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [
+      {"effect_type": "fire_rate", "value": 0.90, "damage_type": null},
+      {"effect_type": "additive_damage", "value": -0.15, "damage_type": null}
+    ]
+  },
+  {
+    "name": "Rifle Aptitude",
+    "max_rank": 5,
+    "polarity": "",
+    "tradeable": true,
+    "compatible_weapon_types": ["Primary"],
+    "effects": [{"effect_type": "status_chance", "value": 0.90, "damage_type": null}]
+  },
+  {
+    "name": "Augur Pact",
+    "max_rank": 5,
+    "polarity": "D",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [{"effect_type": "status_chance", "value": 1.20, "damage_type": null}]
+  },
+  {
+    "name": "Stunning Speed",
+    "max_rank": 3,
+    "polarity": "D",
+    "tradeable": true,
+    "compatible_weapon_types": ["Secondary"],
+    "effects": [
+      {"effect_type": "status_chance", "value": 0.40, "damage_type": null},
+      {"effect_type": "other", "value": 0.40, "damage_type": null}
+    ]
+  }
+]

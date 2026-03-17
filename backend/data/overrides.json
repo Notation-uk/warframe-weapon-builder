@@ -1,0 +1,16 @@
+{
+  "_comment": "Hand-maintained overrides applied after base data import. Use this to correct known inaccuracies in source data (warframe-items, wiki, etc.).",
+  "weapons": {},
+  "mods": {
+    "Galvanized Chamber": {"exclusion_group": "split_chamber"},
+    "Galvanized Diffusion": {"exclusion_group": "barrel_diffusion"},
+    "Galvanized Hell's Chamber": {"exclusion_group": "hells_chamber"},
+    "Galvanized Hell": {"exclusion_group": "hells_chamber"},
+    "Galvanized Aptitude": {"exclusion_group": "rifle_aptitude"},
+    "Galvanized Scope": {"exclusion_group": "point_strike"},
+    "Galvanized Savvy": {"exclusion_group": "augur_pact"},
+    "Galvanized Crosshairs": {"exclusion_group": "pistol_gambit"},
+    "Galvanized Acceleration": {"exclusion_group": "speed_trigger"}
+  },
+  "enemies": {}
+}

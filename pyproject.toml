@@ -1,0 +1,22 @@
+[project]
+name = "warframe-build-optimiser"
+version = "0.1.0"
+description = "Warframe damage build optimiser"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["backend"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["backend/formula"]
+omit = ["backend/formula/tests/*"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__",
+    "if TYPE_CHECKING",
+]

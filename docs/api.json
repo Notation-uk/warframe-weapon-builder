@@ -1,0 +1,1265 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Warframe Build Optimiser API",
+    "description": "API for optimising weapon mod loadouts in Warframe.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/weapons": {
+      "get": {
+        "summary": "List Weapons",
+        "description": "List all weapons with basic stats. Supports search and filter by type.",
+        "operationId": "list_weapons_api_weapons_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search by weapon name",
+              "title": "Search"
+            },
+            "description": "Search by weapon name"
+          },
+          {
+            "name": "weapon_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/WeaponTypeEnum"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by type",
+              "title": "Weapon Type"
+            },
+            "description": "Filter by type"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeaponSummary"
+                  },
+                  "title": "Response List Weapons Api Weapons Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/weapons/{weapon_id}": {
+      "get": {
+        "summary": "Get Weapon",
+        "description": "Full weapon detail including all fields.",
+        "operationId": "get_weapon_api_weapons__weapon_id__get",
+        "parameters": [
+          {
+            "name": "weapon_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Weapon Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeaponDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mods": {
+      "get": {
+        "summary": "List Mods",
+        "description": "List all mods, filterable by effect type and weapon compatibility.",
+        "operationId": "list_mods_api_mods_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search by mod name",
+              "title": "Search"
+            },
+            "description": "Search by mod name"
+          },
+          {
+            "name": "effect_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ModEffectTypeEnum"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by effect type",
+              "title": "Effect Type"
+            },
+            "description": "Filter by effect type"
+          },
+          {
+            "name": "weapon_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/WeaponTypeEnum"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by compatible weapon type",
+              "title": "Weapon Type"
+            },
+            "description": "Filter by compatible weapon type"
+          },
+          {
+            "name": "has_effects",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only mods with parsed effects",
+              "title": "Has Effects"
+            },
+            "description": "Only mods with parsed effects"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ModSummary"
+                  },
+                  "title": "Response List Mods Api Mods Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/enemies": {
+      "get": {
+        "summary": "List Enemies",
+        "description": "List enemies, filterable by faction.",
+        "operationId": "list_enemies_api_enemies_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search by enemy name",
+              "title": "Search"
+            },
+            "description": "Search by enemy name"
+          },
+          {
+            "name": "faction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/FactionEnum"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by faction",
+              "title": "Faction"
+            },
+            "description": "Filter by faction"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnemySummary"
+                  },
+                  "title": "Response List Enemies Api Enemies Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/optimise": {
+      "post": {
+        "summary": "Optimise Build",
+        "description": "Run the optimiser: find the top N mod loadouts for a weapon + enemy + mode.\n\nAccepts weapon id, mod pool, enemy config, and DPS mode.\nReturns top N builds with full formula breakdown per build.",
+        "operationId": "optimise_build_api_optimise_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimiseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptimiseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/preview": {
+      "post": {
+        "summary": "Preview Build",
+        "description": "Evaluate a user-specified loadout (not optimised, just evaluated).\nUsed for the manual builder view — live DPS preview on change.",
+        "operationId": "preview_build_api_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BuildModSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/components/schemas/ModEffectSchema"
+            },
+            "type": "array",
+            "title": "Effects",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "BuildModSchema",
+        "description": "A mod within a build result."
+      },
+      "DPSModeEnum": {
+        "type": "string",
+        "enum": [
+          "single_shot_max",
+          "aoe_clear",
+          "average_ttk"
+        ],
+        "title": "DPSModeEnum"
+      },
+      "DamageTableSchema": {
+        "properties": {
+          "values": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Values",
+            "default": {}
+          },
+          "total": {
+            "type": "number",
+            "title": "Total",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "title": "DamageTableSchema",
+        "description": "Damage distribution by type."
+      },
+      "EnemyConfigRequest": {
+        "properties": {
+          "enemy_id": {
+            "type": "integer",
+            "title": "Enemy Id"
+          },
+          "level": {
+            "type": "integer",
+            "maximum": 9999.0,
+            "minimum": 1.0,
+            "title": "Level",
+            "default": 30
+          },
+          "steel_path": {
+            "type": "boolean",
+            "title": "Steel Path",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "enemy_id"
+        ],
+        "title": "EnemyConfigRequest",
+        "description": "Enemy configuration for formula evaluation."
+      },
+      "EnemySummary": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "faction": {
+            "$ref": "#/components/schemas/FactionEnum"
+          },
+          "base_level": {
+            "type": "integer",
+            "title": "Base Level"
+          },
+          "health_layers": {
+            "items": {
+              "$ref": "#/components/schemas/HealthLayerSchema"
+            },
+            "type": "array",
+            "title": "Health Layers",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "faction",
+          "base_level"
+        ],
+        "title": "EnemySummary"
+      },
+      "FactionEnum": {
+        "type": "string",
+        "enum": [
+          "Grineer",
+          "Corpus",
+          "Infested",
+          "Corrupted",
+          "Narmer",
+          "Murmur",
+          "Sentient"
+        ],
+        "title": "FactionEnum"
+      },
+      "FormulaBreakdownSchema": {
+        "properties": {
+          "base_damage": {
+            "$ref": "#/components/schemas/DamageTableSchema"
+          },
+          "after_additive_mods": {
+            "$ref": "#/components/schemas/DamageTableSchema"
+          },
+          "additive_multiplier": {
+            "type": "number",
+            "title": "Additive Multiplier"
+          },
+          "after_multishot": {
+            "$ref": "#/components/schemas/DamageTableSchema"
+          },
+          "multishot_multiplier": {
+            "type": "number",
+            "title": "Multishot Multiplier"
+          },
+          "after_elementals": {
+            "$ref": "#/components/schemas/DamageTableSchema"
+          },
+          "after_faction": {
+            "$ref": "#/components/schemas/DamageTableSchema"
+          },
+          "faction_multiplier": {
+            "type": "number",
+            "title": "Faction Multiplier"
+          },
+          "after_crits": {
+            "$ref": "#/components/schemas/DamageTableSchema"
+          },
+          "avg_crit_multiplier": {
+            "type": "number",
+            "title": "Avg Crit Multiplier"
+          },
+          "after_resistances": {
+            "$ref": "#/components/schemas/DamageTableSchema"
+          },
+          "final_dps": {
+            "type": "number",
+            "title": "Final Dps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "base_damage",
+          "after_additive_mods",
+          "additive_multiplier",
+          "after_multishot",
+          "multishot_multiplier",
+          "after_elementals",
+          "after_faction",
+          "faction_multiplier",
+          "after_crits",
+          "avg_crit_multiplier",
+          "after_resistances",
+          "final_dps"
+        ],
+        "title": "FormulaBreakdownSchema",
+        "description": "Per-step pipeline breakdown for transparency."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthLayerSchema": {
+        "properties": {
+          "health_type": {
+            "type": "string",
+            "title": "Health Type"
+          },
+          "base_value": {
+            "type": "number",
+            "title": "Base Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "health_type",
+          "base_value"
+        ],
+        "title": "HealthLayerSchema"
+      },
+      "ModEffectSchema": {
+        "properties": {
+          "effect_type": {
+            "$ref": "#/components/schemas/ModEffectTypeEnum"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "damage_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Damage Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "effect_type",
+          "value"
+        ],
+        "title": "ModEffectSchema"
+      },
+      "ModEffectTypeEnum": {
+        "type": "string",
+        "enum": [
+          "additive_damage",
+          "multishot",
+          "elemental",
+          "faction",
+          "crit_chance",
+          "crit_multiplier",
+          "status_chance",
+          "fire_rate",
+          "other"
+        ],
+        "title": "ModEffectTypeEnum"
+      },
+      "ModSummary": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "max_rank": {
+            "type": "integer",
+            "title": "Max Rank"
+          },
+          "polarity": {
+            "type": "string",
+            "title": "Polarity",
+            "default": ""
+          },
+          "tradeable": {
+            "type": "boolean",
+            "title": "Tradeable",
+            "default": true
+          },
+          "compatible_weapon_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Compatible Weapon Types",
+            "default": []
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/components/schemas/ModEffectSchema"
+            },
+            "type": "array",
+            "title": "Effects",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "max_rank"
+        ],
+        "title": "ModSummary"
+      },
+      "OptimiseRequest": {
+        "properties": {
+          "weapon_id": {
+            "type": "integer",
+            "title": "Weapon Id"
+          },
+          "mod_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Mod Ids",
+            "description": "IDs of available mods. If empty, uses all curated mods.",
+            "default": []
+          },
+          "enemy_config": {
+            "$ref": "#/components/schemas/EnemyConfigRequest"
+          },
+          "dps_mode": {
+            "$ref": "#/components/schemas/DPSModeEnum",
+            "default": "average_ttk"
+          },
+          "level_range": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level Range",
+            "description": "[min_level, max_level] — if provided, overrides enemy_config.level"
+          },
+          "target_faction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactionEnum"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "beam_width": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Beam Width",
+            "default": 50
+          },
+          "top_n": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Top N",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "required": [
+          "weapon_id",
+          "enemy_config"
+        ],
+        "title": "OptimiseRequest",
+        "description": "POST /optimise request body."
+      },
+      "OptimiseResponse": {
+        "properties": {
+          "weapon_name": {
+            "type": "string",
+            "title": "Weapon Name"
+          },
+          "enemy_name": {
+            "type": "string",
+            "title": "Enemy Name"
+          },
+          "dps_mode": {
+            "$ref": "#/components/schemas/DPSModeEnum"
+          },
+          "builds": {
+            "items": {
+              "$ref": "#/components/schemas/ScoredBuildSchema"
+            },
+            "type": "array",
+            "title": "Builds"
+          },
+          "pruned_mod_count": {
+            "type": "integer",
+            "title": "Pruned Mod Count"
+          },
+          "total_candidates_evaluated": {
+            "type": "integer",
+            "title": "Total Candidates Evaluated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weapon_name",
+          "enemy_name",
+          "dps_mode",
+          "builds",
+          "pruned_mod_count",
+          "total_candidates_evaluated"
+        ],
+        "title": "OptimiseResponse",
+        "description": "POST /optimise response."
+      },
+      "PreviewRequest": {
+        "properties": {
+          "weapon_id": {
+            "type": "integer",
+            "title": "Weapon Id"
+          },
+          "mod_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Mod Ids",
+            "description": "Ordered list of mod IDs in the user's loadout."
+          },
+          "enemy_config": {
+            "$ref": "#/components/schemas/EnemyConfigRequest"
+          },
+          "dps_mode": {
+            "$ref": "#/components/schemas/DPSModeEnum",
+            "default": "average_ttk"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weapon_id",
+          "mod_ids",
+          "enemy_config"
+        ],
+        "title": "PreviewRequest",
+        "description": "POST /preview request body — evaluate a user-specified loadout."
+      },
+      "PreviewResponse": {
+        "properties": {
+          "weapon_name": {
+            "type": "string",
+            "title": "Weapon Name"
+          },
+          "enemy_name": {
+            "type": "string",
+            "title": "Enemy Name"
+          },
+          "dps_mode": {
+            "$ref": "#/components/schemas/DPSModeEnum"
+          },
+          "mods": {
+            "items": {
+              "$ref": "#/components/schemas/BuildModSchema"
+            },
+            "type": "array",
+            "title": "Mods"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "breakdown": {
+            "$ref": "#/components/schemas/FormulaBreakdownSchema"
+          },
+          "step_contributions": {
+            "$ref": "#/components/schemas/StepContributionsSchema"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weapon_name",
+          "enemy_name",
+          "dps_mode",
+          "mods",
+          "score",
+          "breakdown",
+          "step_contributions"
+        ],
+        "title": "PreviewResponse",
+        "description": "POST /preview response."
+      },
+      "ScoredBuildSchema": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "mods": {
+            "items": {
+              "$ref": "#/components/schemas/BuildModSchema"
+            },
+            "type": "array",
+            "title": "Mods"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "breakdown": {
+            "$ref": "#/components/schemas/FormulaBreakdownSchema"
+          },
+          "step_contributions": {
+            "$ref": "#/components/schemas/StepContributionsSchema"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "mods",
+          "score",
+          "breakdown",
+          "step_contributions"
+        ],
+        "title": "ScoredBuildSchema",
+        "description": "A single ranked build from the optimiser."
+      },
+      "StepContributionsSchema": {
+        "properties": {
+          "base_damage": {
+            "type": "number",
+            "title": "Base Damage",
+            "default": 0.0
+          },
+          "additive_mods_multiplier": {
+            "type": "number",
+            "title": "Additive Mods Multiplier",
+            "default": 1.0
+          },
+          "multishot_multiplier": {
+            "type": "number",
+            "title": "Multishot Multiplier",
+            "default": 1.0
+          },
+          "elemental_damage_added": {
+            "type": "number",
+            "title": "Elemental Damage Added",
+            "default": 0.0
+          },
+          "faction_multiplier": {
+            "type": "number",
+            "title": "Faction Multiplier",
+            "default": 1.0
+          },
+          "avg_crit_multiplier": {
+            "type": "number",
+            "title": "Avg Crit Multiplier",
+            "default": 1.0
+          },
+          "final_dps": {
+            "type": "number",
+            "title": "Final Dps",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "title": "StepContributionsSchema"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WeaponDetail": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "weapon_type": {
+            "$ref": "#/components/schemas/WeaponTypeEnum"
+          },
+          "base_damage": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Base Damage"
+          },
+          "total_damage": {
+            "type": "number",
+            "title": "Total Damage"
+          },
+          "fire_rate": {
+            "type": "number",
+            "title": "Fire Rate"
+          },
+          "crit_chance": {
+            "type": "number",
+            "title": "Crit Chance"
+          },
+          "crit_multiplier": {
+            "type": "number",
+            "title": "Crit Multiplier"
+          },
+          "status_chance": {
+            "type": "number",
+            "title": "Status Chance"
+          },
+          "aoe_radius": {
+            "type": "number",
+            "title": "Aoe Radius",
+            "default": 0.0
+          },
+          "is_incarnon": {
+            "type": "boolean",
+            "title": "Is Incarnon",
+            "default": false
+          },
+          "reload_time": {
+            "type": "number",
+            "title": "Reload Time"
+          },
+          "magazine_size": {
+            "type": "integer",
+            "title": "Magazine Size"
+          },
+          "multishot": {
+            "type": "number",
+            "title": "Multishot",
+            "default": 1.0
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "wiki_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wiki Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "weapon_type",
+          "base_damage",
+          "total_damage",
+          "fire_rate",
+          "crit_chance",
+          "crit_multiplier",
+          "status_chance",
+          "reload_time",
+          "magazine_size"
+        ],
+        "title": "WeaponDetail",
+        "description": "Full weapon detail — includes all fields and applicable mods."
+      },
+      "WeaponSummary": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "weapon_type": {
+            "$ref": "#/components/schemas/WeaponTypeEnum"
+          },
+          "base_damage": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Base Damage"
+          },
+          "total_damage": {
+            "type": "number",
+            "title": "Total Damage"
+          },
+          "fire_rate": {
+            "type": "number",
+            "title": "Fire Rate"
+          },
+          "crit_chance": {
+            "type": "number",
+            "title": "Crit Chance"
+          },
+          "crit_multiplier": {
+            "type": "number",
+            "title": "Crit Multiplier"
+          },
+          "status_chance": {
+            "type": "number",
+            "title": "Status Chance"
+          },
+          "aoe_radius": {
+            "type": "number",
+            "title": "Aoe Radius",
+            "default": 0.0
+          },
+          "is_incarnon": {
+            "type": "boolean",
+            "title": "Is Incarnon",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "weapon_type",
+          "base_damage",
+          "total_damage",
+          "fire_rate",
+          "crit_chance",
+          "crit_multiplier",
+          "status_chance"
+        ],
+        "title": "WeaponSummary",
+        "description": "Weapon in list views — basic stats only."
+      },
+      "WeaponTypeEnum": {
+        "type": "string",
+        "enum": [
+          "Primary",
+          "Secondary",
+          "Melee"
+        ],
+        "title": "WeaponTypeEnum"
+      }
+    }
+  }
+}
